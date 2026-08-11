@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Influencer Analytics Dashboard</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Charts.css -->
+<link href="https://cdn.jsdelivr.net/npm/charts.css/dist/charts.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error-container": "#93000a",
+                      "background": "#fcf8ff",
+                      "tertiary-fixed-dim": "#ffb783",
+                      "surface-tint": "#494bd6",
+                      "on-surface": "#1b1b23",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#002113",
+                      "on-primary-fixed": "#07006c",
+                      "primary": "#4648d4",
+                      "primary-container": "#6063ee",
+                      "warning-amber": "#f59e0b",
+                      "outline-variant": "#c7c4d7",
+                      "surface-slate": "#f8fafc",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#e1e0ff",
+                      "border-subtle": "#e2e8f0",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#ffdcc5",
+                      "surface-container-highest": "#e4e1ed",
+                      "on-primary-fixed-variant": "#2f2ebe",
+                      "surface-variant": "#e4e1ed",
+                      "error": "#ba1a1a",
+                      "inverse-primary": "#c0c1ff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary-container": "#6cf8bb",
+                      "surface-container-high": "#e9e6f3",
+                      "on-tertiary-fixed-variant": "#703700",
+                      "surface-bright": "#fcf8ff",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#fffbff",
+                      "surface-container-low": "#f5f2fe",
+                      "on-background": "#1b1b23",
+                      "inverse-on-surface": "#f2effb",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#dbd8e4",
+                      "on-secondary-container": "#00714d",
+                      "inverse-surface": "#303038",
+                      "on-tertiary-fixed": "#301400",
+                      "danger-rose": "#f43f5e",
+                      "outline": "#767586",
+                      "on-tertiary-container": "#fffbff",
+                      "on-secondary": "#ffffff",
+                      "surface": "#fcf8ff",
+                      "secondary": "#006c49",
+                      "tertiary": "#904900",
+                      "primary-fixed-dim": "#c0c1ff",
+                      "tertiary-container": "#b55d00",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-container": "#efecf8",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-surface-variant": "#464554"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "1rem",
+                      "stack-sm": "0.5rem",
+                      "stack-lg": "2rem",
+                      "container-margin": "1.5rem",
+                      "gutter-base": "1rem"
+              },
+              "fontFamily": {
+                      "display-kpi": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-base": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "numeric-mono": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "display-kpi": [
+                              "2.25rem",
+                              {
+                                      "lineHeight": "2.5rem",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "0.75rem",
+                              {
+                                      "lineHeight": "1rem",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "1.5rem",
+                              {
+                                      "lineHeight": "2rem",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "0.875rem",
+                              {
+                                      "lineHeight": "1.25rem",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-base": [
+                              "1rem",
+                              {
+                                      "lineHeight": "1.5rem",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "1.125rem",
+                              {
+                                      "lineHeight": "1.75rem",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "numeric-mono": [
+                              "1rem",
+                              {
+                                      "lineHeight": "1.5rem",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom Charts.css overrides for Brand */
+        #funnel-chart {
+            --color-1: theme('colors.primary-fixed');
+            --color-2: theme('colors.primary-fixed-dim');
+            --color-3: theme('colors.primary');
+        }
+        
+        #bar-chart {
+            --color-1: theme('colors.primary');
+            --color-2: theme('colors.primary-container');
+            --color-3: theme('colors.primary-fixed-dim');
+        }
+        
+        /* Scrollbar hiding for horizontal lists */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface-slate text-on-surface font-body-base antialiased min-h-screen flex flex-col lg:flex-row">
+<!-- Desktop SideNav (NavigationDrawer) -->
+<nav class="bg-surface-container-low border-r border-outline-variant shadow-md h-screen w-72 fixed left-0 top-0 hidden lg:flex flex-col py-stack-lg z-50 overflow-y-auto hide-scrollbar">
+<!-- Header Profile -->
+<div class="px-container-margin mb-8 flex flex-col items-start">
+<div class="flex items-center gap-3 w-full mb-4">
+<img alt="Influencer Portrait" class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="A professional headshot of a young female influencer with a vibrant smile, wearing a modern, stylish minimalist blazer in soft pastel blue against a clean, bright white background. The lighting is studio quality, soft and flattering, emphasizing a confident and energetic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQGLhrKI0yOBF9YzSiZ2-XVhqUiO05ZO8GkqUsWij9-dP8hfK2IYJ2YUkA0ce3WYrhEwxcke9V3NdrsElVbxTue9hLeffThiwxk77GY6kJD517KUYV__Jp6FDPgl0yMX2cMaMdSLRuinJTcxom89LwmARYTyW1JBuUWsJHhNP92fLewwROfKUS6YO3XvHDrKYdBa9fHFkrQ6dniTW95WoayDGBmHcG159hk7V2VnfqUKEfa_b6gSGJ"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">Creator Hub</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tier: Pro</p>
+</div>
+</div>
+<div class="w-full bg-surface-container-high rounded-lg p-3 border border-outline-variant/30 shadow-[0_1px_2px_0_rgba(0,0,0,0.05)]">
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider mb-1">Commission Rate</p>
+<p class="font-numeric-mono text-numeric-mono text-primary font-semibold">15%</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 px-4 space-y-1">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg group transition-all" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">trending_up</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider group-hover:text-primary transition-colors">Performance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">shopping_bag</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider group-hover:text-primary transition-colors">Products</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">ads_click</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider group-hover:text-primary transition-colors">Campaigns</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-72 flex flex-col min-h-screen pb-24 lg:pb-0">
+<!-- TopAppBar (Mobile & Desktop Header) -->
+<header class="bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-container-margin w-full sticky top-0 z-40 py-3 lg:py-4">
+<!-- Left: Brand / Title -->
+<div class="flex items-center gap-3">
+<img alt="Brand Logo" class="w-8 h-8 lg:hidden rounded-full object-cover" data-alt="A small, stylized logo icon depicting a generic abstract bar chart moving upwards, rendered in a crisp, vibrant indigo blue gradient on a pure white circular background. The style is modern, minimalist, and corporate SaaS." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRbvuoQTrDvgSGhy-gJ4iWO1_yzOaqA2SvtIjJjOd2DN8cx4JUOgN9FTDikf7sPZpLAi6x_ZumFBeRD9JeGbrJcpJvYEmtMXReWY3y3EvcJt3qLhMJllPQGa8vScxV1NnvtXn7qac66dsQRmvxIM3jt_KYYTn8PVSCzjLyCEJ-La8ZZ9fA7G-IAd8-LATOfYjMahGlUOp_gqsYW9coIv4LIOQaMEN8AVO9oS_V1_m8TOb-R0pkY8mr"/>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight font-extrabold">Influencer Analytics</h1>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 rounded-full text-primary hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-danger-rose rounded-full border-2 border-surface"></span>
+</button>
+<img alt="Influencer Profile" class="w-9 h-9 rounded-full object-cover ml-2 border border-outline-variant lg:hidden" data-alt="A professional headshot of a young female influencer with a vibrant smile, wearing a modern, stylish minimalist blazer in soft pastel blue against a clean, bright white background. The lighting is studio quality, soft and flattering, emphasizing a confident and energetic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwHP9Jsi9xP3UYavWyTplI9AGpfBXCLyYfHXUH2gThHMc9xey_2igdGjYORBFho9ca02HG3uOICL2agf4-Oou5HYTs8DKxo6uSsGjVyEqPZQI9dhY-M5wy3R-nfaJzgdXRIHrZc0MhDy-UUJUPMImns0SCDuDXFxiCW82EpyyuIpERpbO67yNir8gqTOB77nJfAIfIzTxJIocrzMBz28IsyPE_iSo6gG3LkS13kkt8qlv4xwJNd-n2"/>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-4 sm:p-container-margin max-w-7xl mx-auto w-full space-y-6 lg:space-y-8 mt-2">
+<!-- Alert Section -->
+<div class="bg-error-container/30 border border-danger-rose/50 rounded-lg p-4 flex items-start gap-3 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)]">
+<span class="material-symbols-outlined text-danger-rose mt-0.5">warning</span>
+<div>
+<h3 class="font-body-base font-semibold text-on-surface">Conversion Drop Alert</h3>
+<p class="font-body-sm text-on-surface-variant mt-1">Campaign "Summer Glow" CTR has dropped below 1.5% in the last 24 hours.</p>
+</div>
+</div>
+<!-- KPI Section (Top) -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] hover:shadow-md hover:border-primary/50 transition-all cursor-default group relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Comisiones Totales</h3>
+<span class="material-symbols-outlined text-outline text-opacity-50 group-hover:text-primary transition-colors">payments</span>
+</div>
+<div class="flex items-end gap-3 mt-1">
+<p class="font-display-kpi text-display-kpi text-on-surface">$12,450</p>
+<div class="flex items-center text-secondary-container bg-secondary-container/10 px-2 py-0.5 rounded-full text-xs font-semibold mb-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>12%</span>
+</div>
+</div>
+<!-- Sparkline background decoration -->
+<div class="absolute -bottom-4 -right-4 w-24 h-16 opacity-10 bg-primary rounded-full blur-xl mix-blend-multiply"></div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] hover:shadow-md hover:border-primary/50 transition-all cursor-default group relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Ventas Totales</h3>
+<span class="material-symbols-outlined text-outline text-opacity-50 group-hover:text-primary transition-colors">shopping_cart</span>
+</div>
+<div class="flex items-end gap-3 mt-1">
+<p class="font-display-kpi text-display-kpi text-on-surface">342</p>
+<div class="flex items-center text-secondary-container bg-secondary-container/10 px-2 py-0.5 rounded-full text-xs font-semibold mb-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>8%</span>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] hover:shadow-md hover:border-primary/50 transition-all cursor-default group relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Engagement Rate</h3>
+<span class="material-symbols-outlined text-outline text-opacity-50 group-hover:text-primary transition-colors">favorite</span>
+</div>
+<div class="flex items-end gap-3 mt-1">
+<p class="font-display-kpi text-display-kpi text-on-surface">4.8%</p>
+<div class="flex items-center text-danger-rose bg-danger-rose/10 px-2 py-0.5 rounded-full text-xs font-semibold mb-1">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+<span>1.2%</span>
+</div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] hover:shadow-md hover:border-primary/50 transition-all cursor-default group relative overflow-hidden">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">CTR Ads</h3>
+<span class="material-symbols-outlined text-outline text-opacity-50 group-hover:text-primary transition-colors">touch_app</span>
+</div>
+<div class="flex items-end gap-3 mt-1">
+<p class="font-display-kpi text-display-kpi text-on-surface">2.1%</p>
+<div class="flex items-center text-secondary-container bg-secondary-container/10 px-2 py-0.5 rounded-full text-xs font-semibold mb-1">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>0.5%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Drivers Section (Middle) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
+<!-- Funnel Chart (Conversion) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] lg:col-span-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Conversion Funnel</h3>
+<div class="flex-1 flex items-center justify-center min-h-[250px]">
+<table class="charts-css column multiple data-spacing-4 show-labels show-data-on-hover w-full h-48" id="funnel-chart">
+<caption>Conversion Funnel</caption>
+<thead>
+<tr>
+<th scope="col">Stage</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="font-label-caps text-on-surface-variant text-center mt-2" scope="row">Reach</th>
+<td style="--size: 1.0; --color: var(--color-1);">
+<span class="data font-numeric-mono text-xs text-on-primary">10k</span>
+</td>
+</tr>
+<tr>
+<th class="font-label-caps text-on-surface-variant text-center mt-2" scope="row">Click</th>
+<td style="--size: 0.45; --color: var(--color-2);">
+<span class="data font-numeric-mono text-xs text-on-primary">4.5k</span>
+</td>
+</tr>
+<tr>
+<th class="font-label-caps text-on-surface-variant text-center mt-2" scope="row">Sale</th>
+<td style="--size: 0.12; --color: var(--color-3);">
+<span class="data font-numeric-mono text-xs text-on-primary">1.2k</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bar Chart (Commissions by Product) -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] lg:col-span-2 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Comisiones por Producto</h3>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors font-label-caps text-label-caps uppercase">Ver Todo</button>
+</div>
+<div class="flex-1 min-h-[250px]">
+<table class="charts-css bar data-spacing-3 show-labels show-data-on-hover w-full h-full" id="bar-chart">
+<caption>Commissions by Product</caption>
+<thead>
+<tr>
+<th scope="col">Product</th>
+<th scope="col">Commission ($)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th class="font-body-sm text-on-surface pr-3 text-right w-24 truncate" scope="row">Skincare Set A</th>
+<td style="--size: 0.8; --color: var(--color-1);">
+<span class="data font-numeric-mono text-xs text-on-primary">$4,200</span>
+</td>
+</tr>
+<tr>
+<th class="font-body-sm text-on-surface pr-3 text-right w-24 truncate" scope="row">Vitamin C Serum</th>
+<td style="--size: 0.6; --color: var(--color-2);">
+<span class="data font-numeric-mono text-xs text-on-surface">$3,150</span>
+</td>
+</tr>
+<tr>
+<th class="font-body-sm text-on-surface pr-3 text-right w-24 truncate" scope="row">Hydrating Mask</th>
+<td style="--size: 0.35; --color: var(--color-3);">
+<span class="data font-numeric-mono text-xs text-on-primary">$1,830</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Platform Performance Grid -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] overflow-hidden">
+<div class="p-5 border-b border-border-subtle bg-surface-slate">
+<h3 class="font-headline-md text-headline-md text-on-surface">Platform Performance</h3>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle">
+<!-- Instagram -->
+<div class="p-5 flex flex-col items-center justify-center text-center hover:bg-surface-slate/50 transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface">photo_camera</span>
+</div>
+<h4 class="font-body-base font-semibold text-on-surface">Instagram</h4>
+<div class="mt-2 space-y-1 w-full">
+<div class="flex justify-between text-sm w-full">
+<span class="text-on-surface-variant">Reach</span>
+<span class="font-numeric-mono font-medium">125k</span>
+</div>
+<div class="flex justify-between text-sm w-full">
+<span class="text-on-surface-variant">Conv. Rate</span>
+<span class="font-numeric-mono font-medium text-secondary-container">3.2%</span>
+</div>
+</div>
+</div>
+<!-- TikTok -->
+<div class="p-5 flex flex-col items-center justify-center text-center hover:bg-surface-slate/50 transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface">play_circle</span>
+</div>
+<h4 class="font-body-base font-semibold text-on-surface">TikTok</h4>
+<div class="mt-2 space-y-1 w-full">
+<div class="flex justify-between text-sm w-full">
+<span class="text-on-surface-variant">Reach</span>
+<span class="font-numeric-mono font-medium">450k</span>
+</div>
+<div class="flex justify-between text-sm w-full">
+<span class="text-on-surface-variant">Conv. Rate</span>
+<span class="font-numeric-mono font-medium text-secondary-container">1.8%</span>
+</div>
+</div>
+</div>
+<!-- YouTube -->
+<div class="p-5 flex flex-col items-center justify-center text-center hover:bg-surface-slate/50 transition-colors">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-on-surface">smart_display</span>
+</div>
+<h4 class="font-body-base font-semibold text-on-surface">YouTube</h4>
+<div class="mt-2 space-y-1 w-full">
+<div class="flex justify-between text-sm w-full">
+<span class="text-on-surface-variant">Reach</span>
+<span class="font-numeric-mono font-medium">85k</span>
+</div>
+<div class="flex justify-between text-sm w-full">
+<span class="text-on-surface-variant">Conv. Rate</span>
+<span class="font-numeric-mono font-medium text-secondary-container">5.4%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Operational Section (Bottom) -->
+<section class="bg-surface-container-lowest rounded-xl border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] overflow-hidden">
+<div class="p-5 border-b border-border-subtle flex justify-between items-center bg-surface-slate">
+<h3 class="font-headline-md text-headline-md text-on-surface">Product Detail Table</h3>
+<button class="bg-primary text-on-primary font-body-sm font-medium px-4 py-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+                        Export Report
+                    </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-slate border-b border-border-subtle text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-3 px-4 sm:px-6 font-semibold">Product Name</th>
+<th class="py-3 px-4 sm:px-6 font-semibold text-right">Price</th>
+<th class="py-3 px-4 sm:px-6 font-semibold text-right">Commission Rate</th>
+<th class="py-3 px-4 sm:px-6 font-semibold text-right">Total Comm.</th>
+<th class="py-3 px-4 sm:px-6 font-semibold text-center">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-sm divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-slate/50 transition-colors">
+<td class="py-4 px-4 sm:px-6">
+<div class="font-medium text-on-surface">Skincare Set A</div>
+<div class="text-on-surface-variant text-xs mt-0.5">ID: PROD-8921</div>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono text-on-surface">$120.00</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono text-on-surface">15%</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono font-medium text-primary">$4,200</td>
+<td class="py-4 px-4 sm:px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container/20 text-on-secondary-container border border-secondary-container/30">Active</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-slate/30 hover:bg-surface-slate/80 transition-colors">
+<td class="py-4 px-4 sm:px-6">
+<div class="font-medium text-on-surface">Vitamin C Serum</div>
+<div class="text-on-surface-variant text-xs mt-0.5">ID: PROD-8922</div>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono text-on-surface">$85.00</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono text-on-surface">15%</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono font-medium text-primary">$3,150</td>
+<td class="py-4 px-4 sm:px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container/20 text-on-secondary-container border border-secondary-container/30">Active</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-slate/50 transition-colors">
+<td class="py-4 px-4 sm:px-6">
+<div class="font-medium text-on-surface">Hydrating Mask</div>
+<div class="text-on-surface-variant text-xs mt-0.5">ID: PROD-8923</div>
+</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono text-on-surface">$45.00</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono text-on-surface">12%</td>
+<td class="py-4 px-4 sm:px-6 text-right font-numeric-mono font-medium text-primary">$1,830</td>
+<td class="py-4 px-4 sm:px-6 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning-amber/20 text-warning-amber border border-warning-amber/30">Low Stock</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-surface-dim shadow-[0_-1px_3px_0_rgba(0,0,0,0.1)] rounded-t-xl pb-safe">
+<div class="flex justify-around items-center px-4 py-2">
+<!-- Active: Home (Dashboard intent) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:bg-surface-container-highest transition-all duration-150 active:scale-90" href="#">
+<span class="material-symbols-outlined text-xl">home</span>
+<span class="font-label-caps text-[0.65rem] mt-0.5 font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span class="font-label-caps text-[0.65rem] mt-0.5">Sales</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="font-label-caps text-[0.65rem] mt-0.5">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4 relative" href="#">
+<span class="material-symbols-outlined text-xl">warning</span>
+<span class="absolute top-1 right-3.5 w-2 h-2 bg-danger-rose rounded-full"></span>
+<span class="font-label-caps text-[0.65rem] mt-0.5">Alerts</span>
+</a>
+</div>
+</nav>
+</body></html>

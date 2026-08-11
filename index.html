@@ -6,9 +6,9 @@
 <title>Influencer Analytics Dashboard</title>
 <!-- Material Symbols -->
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <!-- Charts.css -->
 <link href="https://cdn.jsdelivr.net/npm/charts.css/dist/charts.min.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
@@ -163,25 +163,10 @@
         }
       </script>
 <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-        
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 1;
         }
-        
-        /* Custom Charts.css overrides for Brand */
-        #funnel-chart {
-            --color-1: theme('colors.primary-fixed');
-            --color-2: theme('colors.primary-fixed-dim');
-            --color-3: theme('colors.primary');
-        }
-        
-        #bar-chart {
-            --color-1: theme('colors.primary');
-            --color-2: theme('colors.primary-container');
-            --color-3: theme('colors.primary-fixed-dim');
-        }
-        
+
         /* Scrollbar hiding for horizontal lists */
         .hide-scrollbar::-webkit-scrollbar {
             display: none;
@@ -193,8 +178,9 @@
     </style>
 </head>
 <body class="bg-surface-slate text-on-surface font-body-base antialiased min-h-screen flex flex-col lg:flex-row">
+<a class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] bg-primary text-on-primary px-4 py-2 rounded-lg" href="#contenido-principal">Saltar al contenido principal</a>
 <!-- Desktop SideNav (NavigationDrawer) -->
-<nav class="bg-surface-container-low border-r border-outline-variant shadow-md h-screen w-72 fixed left-0 top-0 hidden lg:flex flex-col py-stack-lg z-50 overflow-y-auto hide-scrollbar">
+<nav aria-label="Navegacion principal" class="bg-surface-container-low border-r border-outline-variant shadow-md h-screen w-72 fixed left-0 top-0 hidden lg:flex flex-col py-stack-lg z-50 overflow-y-auto hide-scrollbar">
 <!-- Header Profile -->
 <div class="px-container-margin mb-8 flex flex-col items-start">
 <div class="flex items-center gap-3 w-full mb-4">
@@ -212,26 +198,26 @@
 <!-- Navigation Links -->
 <div class="flex-1 px-4 space-y-1">
 <!-- Active: Dashboard -->
-<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg group transition-all" href="#">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg group transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl">dashboard</span>
 <span class="font-label-caps text-label-caps uppercase tracking-wider">Dashboard</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">trending_up</span>
 <span class="font-label-caps text-label-caps uppercase tracking-wider group-hover:text-primary transition-colors">Performance</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">shopping_bag</span>
 <span class="font-label-caps text-label-caps uppercase tracking-wider group-hover:text-primary transition-colors">Products</span>
 </a>
-<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group" href="#">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high hover:bg-primary/10 transition-all rounded-lg group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl group-hover:text-primary transition-colors">ads_click</span>
 <span class="font-label-caps text-label-caps uppercase tracking-wider group-hover:text-primary transition-colors">Campaigns</span>
 </a>
 </div>
 </nav>
 <!-- Main Content Canvas -->
-<main class="flex-1 lg:ml-72 flex flex-col min-h-screen pb-24 lg:pb-0">
+<main class="flex-1 lg:ml-72 flex flex-col min-h-screen pb-24 lg:pb-0" id="contenido-principal">
 <!-- TopAppBar (Mobile & Desktop Header) -->
 <header class="bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-container-margin w-full sticky top-0 z-40 py-3 lg:py-4">
 <!-- Left: Brand / Title -->
@@ -241,12 +227,12 @@
 </div>
 <!-- Right: Actions -->
 <div class="flex items-center gap-2">
-<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<button aria-label="Buscar" class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
 <span class="material-symbols-outlined">search</span>
 </button>
-<button class="p-2 rounded-full text-primary hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 relative">
+<button aria-label="Notificaciones" class="p-2 rounded-full text-primary hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 relative" type="button">
 <span class="material-symbols-outlined">notifications</span>
-<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-danger-rose rounded-full border-2 border-surface"></span>
+<span aria-hidden="true" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-danger-rose rounded-full border-2 border-surface"></span>
 </button>
 <img alt="Influencer Profile" class="w-9 h-9 rounded-full object-cover ml-2 border border-outline-variant lg:hidden" data-alt="A professional headshot of a young female influencer with a vibrant smile, wearing a modern, stylish minimalist blazer in soft pastel blue against a clean, bright white background. The lighting is studio quality, soft and flattering, emphasizing a confident and energetic mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwHP9Jsi9xP3UYavWyTplI9AGpfBXCLyYfHXUH2gThHMc9xey_2igdGjYORBFho9ca02HG3uOICL2agf4-Oou5HYTs8DKxo6uSsGjVyEqPZQI9dhY-M5wy3R-nfaJzgdXRIHrZc0MhDy-UUJUPMImns0SCDuDXFxiCW82EpyyuIpERpbO67yNir8gqTOB77nJfAIfIzTxJIocrzMBz28IsyPE_iSo6gG3LkS13kkt8qlv4xwJNd-n2"/>
 </div>
@@ -339,19 +325,19 @@
 <tbody>
 <tr>
 <th class="font-label-caps text-on-surface-variant text-center mt-2" scope="row">Reach</th>
-<td style="--size: 1.0; --color: var(--color-1);">
+<td style="--size: 1.0; --color: #e1e0ff;">
 <span class="data font-numeric-mono text-xs text-on-primary">10k</span>
 </td>
 </tr>
 <tr>
 <th class="font-label-caps text-on-surface-variant text-center mt-2" scope="row">Click</th>
-<td style="--size: 0.45; --color: var(--color-2);">
+<td style="--size: 0.45; --color: #c0c1ff;">
 <span class="data font-numeric-mono text-xs text-on-primary">4.5k</span>
 </td>
 </tr>
 <tr>
 <th class="font-label-caps text-on-surface-variant text-center mt-2" scope="row">Sale</th>
-<td style="--size: 0.12; --color: var(--color-3);">
+<td style="--size: 0.12; --color: #4648d4;">
 <span class="data font-numeric-mono text-xs text-on-primary">1.2k</span>
 </td>
 </tr>
@@ -363,7 +349,7 @@
 <div class="bg-surface-container-lowest rounded-xl p-5 border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] lg:col-span-2 flex flex-col">
 <div class="flex justify-between items-center mb-6">
 <h3 class="font-headline-md text-headline-md text-on-surface">Comisiones por Producto</h3>
-<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors font-label-caps text-label-caps uppercase">Ver Todo</button>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors font-label-caps text-label-caps uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button">Ver Todo</button>
 </div>
 <div class="flex-1 min-h-[250px]">
 <table class="charts-css bar data-spacing-3 show-labels show-data-on-hover w-full h-full" id="bar-chart">
@@ -377,19 +363,19 @@
 <tbody>
 <tr>
 <th class="font-body-sm text-on-surface pr-3 text-right w-24 truncate" scope="row">Skincare Set A</th>
-<td style="--size: 0.8; --color: var(--color-1);">
+<td style="--size: 0.8; --color: #4648d4;">
 <span class="data font-numeric-mono text-xs text-on-primary">$4,200</span>
 </td>
 </tr>
 <tr>
 <th class="font-body-sm text-on-surface pr-3 text-right w-24 truncate" scope="row">Vitamin C Serum</th>
-<td style="--size: 0.6; --color: var(--color-2);">
+<td style="--size: 0.6; --color: #6063ee;">
 <span class="data font-numeric-mono text-xs text-on-surface">$3,150</span>
 </td>
 </tr>
 <tr>
 <th class="font-body-sm text-on-surface pr-3 text-right w-24 truncate" scope="row">Hydrating Mask</th>
-<td style="--size: 0.35; --color: var(--color-3);">
+<td style="--size: 0.35; --color: #c0c1ff;">
 <span class="data font-numeric-mono text-xs text-on-primary">$1,830</span>
 </td>
 </tr>
@@ -461,7 +447,7 @@
 <section class="bg-surface-container-lowest rounded-xl border border-border-subtle shadow-[0_1px_3px_0_rgba(0,0,0,0.1),_0_1px_2px_-1px_rgba(0,0,0,0.1)] overflow-hidden">
 <div class="p-5 border-b border-border-subtle flex justify-between items-center bg-surface-slate">
 <h3 class="font-headline-md text-headline-md text-on-surface">Product Detail Table</h3>
-<button class="bg-primary text-on-primary font-body-sm font-medium px-4 py-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm">
+<button class="bg-primary text-on-primary font-body-sm font-medium px-4 py-2 rounded-lg hover:bg-primary-container transition-colors shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="button">
                         Export Report
                     </button>
 </div>
@@ -523,24 +509,24 @@
 </div>
 </main>
 <!-- BottomNavBar (Mobile Only) -->
-<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-surface-dim shadow-[0_-1px_3px_0_rgba(0,0,0,0.1)] rounded-t-xl pb-safe">
+<nav aria-label="Navegacion movil" class="lg:hidden fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-surface-dim shadow-[0_-1px_3px_0_rgba(0,0,0,0.1)] rounded-t-xl pb-[env(safe-area-inset-bottom)]">
 <div class="flex justify-around items-center px-4 py-2">
 <!-- Active: Home (Dashboard intent) -->
-<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:bg-surface-container-highest transition-all duration-150 active:scale-90" href="#">
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:bg-surface-container-highest transition-all duration-150 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl">home</span>
 <span class="font-label-caps text-[0.65rem] mt-0.5 font-semibold">Home</span>
 </a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4" href="#">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl">payments</span>
 <span class="font-label-caps text-[0.65rem] mt-0.5">Sales</span>
 </a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4" href="#">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl">inventory_2</span>
 <span class="font-label-caps text-[0.65rem] mt-0.5">Inventory</span>
 </a>
-<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4 relative" href="#">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant hover:text-primary transition-colors py-1 px-4 relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#">
 <span class="material-symbols-outlined text-xl">warning</span>
-<span class="absolute top-1 right-3.5 w-2 h-2 bg-danger-rose rounded-full"></span>
+<span aria-hidden="true" class="absolute top-1 right-3.5 w-2 h-2 bg-danger-rose rounded-full"></span>
 <span class="font-label-caps text-[0.65rem] mt-0.5">Alerts</span>
 </a>
 </div>
